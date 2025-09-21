@@ -9,10 +9,10 @@ export class FilterPipe implements PipeTransform {
    console.log(searchText,items);
     if(!searchText)
     {
-     // console.log(items);
+
       return items;
     }
-    //console.log(items);
+   
     return items.filter((item:any)=>
       item.name?.toLowerCase().includes(searchText.toLowerCase())
     );
