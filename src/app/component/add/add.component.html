@@ -1,0 +1,31 @@
+
+<form [formGroup]="formG" (ngSubmit)="addInfo()">
+    <div>
+        <label for="name">Name: </label>
+        <input type="text" formControlName="name" placeholder="enter your name"/>
+        <div *ngIf="formG.get('name')?.['invalid'] &&  formG.get('name')?.['touched'] ">
+            <small *ngIf="formG.get('name')?.errors?.['required']">
+                Username is required.
+            </small>
+            <small *ngIf="formG.get('name')?.errors?.['minlength']">
+                Username atleast have 3 characters.
+            </small>
+            <small *ngIf="formG.get('name')?.errors?.['maxlength']">
+                Username atmost have 100 characters.
+            </small>
+        </div>
+    </div>
+     <div>
+            <label for="email">email: </label>
+            <input type="text" formControlName="email" placeholder="enter your email"/>
+            <div *ngIf="formG.get('email')?.['invalid'] &&  formG.get('email')?.['touched'] ">
+                <small *ngIf="formG.get('email')?.errors?.['required']">
+                    email is required.
+                </small>
+                <small *ngIf="formG.get('email')?.errors?.['pattern']">
+                    email is invalid.
+                </small>
+             </div>
+                    </div>
+                    <input type="submit">
+                    </form>
